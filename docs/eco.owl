@@ -1,0 +1,332 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rdf:RDF xmlns:eco="https://example.org/ecopost#" xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+  <owl:Ontology rdf:about="https://example.org/ecopost#" />
+  <owl:Class rdf:about="https://example.org/ecopost#Station" />
+  <owl:Class rdf:about="https://example.org/ecopost#Sample" />
+  <owl:Class rdf:about="https://example.org/ecopost#Pollutant" />
+  <owl:Class rdf:about="https://example.org/ecopost#Source" />
+  <owl:Class rdf:about="https://example.org/ecopost#Measure" />
+  <owl:Class rdf:about="https://example.org/ecopost#air">
+    <rdfs:subClassOf rdf:resource="https://example.org/ecopost#Sample" />
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ecopost#soil">
+    <rdfs:subClassOf rdf:resource="https://example.org/ecopost#Sample" />
+  </owl:Class>
+  <owl:Class rdf:about="https://example.org/ecopost#water">
+    <rdfs:subClassOf rdf:resource="https://example.org/ecopost#Sample" />
+  </owl:Class>
+  <owl:ObjectProperty rdf:about="https://example.org/ecopost#takenAt">
+    <rdfs:domain rdf:resource="https://example.org/ecopost#Sample" />
+    <rdfs:range rdf:resource="https://example.org/ecopost#Station" />
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ecopost#contains">
+    <rdfs:domain rdf:resource="https://example.org/ecopost#Sample" />
+    <rdfs:range rdf:resource="https://example.org/ecopost#Pollutant" />
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ecopost#possibleSource">
+    <rdfs:domain rdf:resource="https://example.org/ecopost#Pollutant" />
+    <rdfs:range rdf:resource="https://example.org/ecopost#Source" />
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="https://example.org/ecopost#suggests">
+    <rdfs:domain rdf:resource="https://example.org/ecopost#Pollutant" />
+    <rdfs:range rdf:resource="https://example.org/ecopost#Measure" />
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="https://example.org/ecopost#limit" />
+  <owl:DatatypeProperty rdf:about="https://example.org/ecopost#unit" />
+  <owl:DatatypeProperty rdf:about="https://example.org/ecopost#kind" />
+  <owl:DatatypeProperty rdf:about="https://example.org/ecopost#value" />
+  <owl:DatatypeProperty rdf:about="https://example.org/ecopost#x" />
+  <owl:DatatypeProperty rdf:about="https://example.org/ecopost#y" />
+  <owl:DatatypeProperty rdf:about="https://example.org/ecopost#zone" />
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#a1">
+    <rdf:type rdf:resource="https://example.org/ecopost#Station" />
+    <rdfs:label>Северная развязка</rdfs:label>
+    <eco:x>1</eco:x>
+    <eco:y>4</eco:y>
+    <eco:zone>Транспортная</eco:zone>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#no2">
+    <rdf:type rdf:resource="https://example.org/ecopost#Pollutant" />
+    <rdfs:label>Диоксид азота</rdfs:label>
+    <eco:limit>0.2</eco:limit>
+    <eco:kind>ПДК м.р.</eco:kind>
+    <eco:unit>мг/м³</eco:unit>
+    <eco:possibleSource rdf:resource="https://example.org/ecopost#no2_src" />
+    <eco:suggests rdf:resource="https://example.org/ecopost#no2_act" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#no2_src">
+    <rdf:type rdf:resource="https://example.org/ecopost#Source" />
+    <rdfs:label>Автотранспорт</rdfs:label>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#no2_act">
+    <rdf:type rdf:resource="https://example.org/ecopost#Measure" />
+    <rdfs:label>Сопоставить замер с потоком машин, проверить режим движения</rdfs:label>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#a1_no2">
+    <rdf:type rdf:resource="https://example.org/ecopost#air" />
+    <rdfs:label>0.28 мг/м³</rdfs:label>
+    <eco:takenAt rdf:resource="https://example.org/ecopost#a1" />
+    <eco:contains rdf:resource="https://example.org/ecopost#no2" />
+    <eco:value>0.28</eco:value>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#so2">
+    <rdf:type rdf:resource="https://example.org/ecopost#Pollutant" />
+    <rdfs:label>Диоксид серы</rdfs:label>
+    <eco:limit>0.5</eco:limit>
+    <eco:kind>ПДК м.р.</eco:kind>
+    <eco:unit>мг/м³</eco:unit>
+    <eco:possibleSource rdf:resource="https://example.org/ecopost#so2_src" />
+    <eco:suggests rdf:resource="https://example.org/ecopost#so2_act" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#so2_src">
+    <rdf:type rdf:resource="https://example.org/ecopost#Source" />
+    <rdfs:label>Котельная</rdfs:label>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#so2_act">
+    <rdf:type rdf:resource="https://example.org/ecopost#Measure" />
+    <rdfs:label>Проверить топливо и работу газоочистки</rdfs:label>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#a1_so2">
+    <rdf:type rdf:resource="https://example.org/ecopost#air" />
+    <rdfs:label>0.31 мг/м³</rdfs:label>
+    <eco:takenAt rdf:resource="https://example.org/ecopost#a1" />
+    <eco:contains rdf:resource="https://example.org/ecopost#so2" />
+    <eco:value>0.31</eco:value>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#a2">
+    <rdf:type rdf:resource="https://example.org/ecopost#Station" />
+    <rdfs:label>Зелёный квартал</rdfs:label>
+    <eco:x>5</eco:x>
+    <eco:y>4</eco:y>
+    <eco:zone>Жилая</eco:zone>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#a2_no2">
+    <rdf:type rdf:resource="https://example.org/ecopost#air" />
+    <rdfs:label>0.12 мг/м³</rdfs:label>
+    <eco:takenAt rdf:resource="https://example.org/ecopost#a2" />
+    <eco:contains rdf:resource="https://example.org/ecopost#no2" />
+    <eco:value>0.12</eco:value>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#a2_so2">
+    <rdf:type rdf:resource="https://example.org/ecopost#air" />
+    <rdfs:label>0.16 мг/м³</rdfs:label>
+    <eco:takenAt rdf:resource="https://example.org/ecopost#a2" />
+    <eco:contains rdf:resource="https://example.org/ecopost#so2" />
+    <eco:value>0.16</eco:value>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#a3">
+    <rdf:type rdf:resource="https://example.org/ecopost#Station" />
+    <rdfs:label>Тепловой узел</rdfs:label>
+    <eco:x>3</eco:x>
+    <eco:y>1</eco:y>
+    <eco:zone>Промышленная</eco:zone>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#a3_no2">
+    <rdf:type rdf:resource="https://example.org/ecopost#air" />
+    <rdfs:label>0.18 мг/м³</rdfs:label>
+    <eco:takenAt rdf:resource="https://example.org/ecopost#a3" />
+    <eco:contains rdf:resource="https://example.org/ecopost#no2" />
+    <eco:value>0.18</eco:value>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#a3_so2">
+    <rdf:type rdf:resource="https://example.org/ecopost#air" />
+    <rdfs:label>0.64 мг/м³</rdfs:label>
+    <eco:takenAt rdf:resource="https://example.org/ecopost#a3" />
+    <eco:contains rdf:resource="https://example.org/ecopost#so2" />
+    <eco:value>0.64</eco:value>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#w1">
+    <rdf:type rdf:resource="https://example.org/ecopost#Station" />
+    <rdfs:label>Скважина № 1</rdfs:label>
+    <eco:x>1</eco:x>
+    <eco:y>1</eco:y>
+    <eco:zone>Пригородная</eco:zone>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#no3">
+    <rdf:type rdf:resource="https://example.org/ecopost#Pollutant" />
+    <rdfs:label>Нитраты</rdfs:label>
+    <eco:limit>45</eco:limit>
+    <eco:kind>ПДК</eco:kind>
+    <eco:unit>мг/дм³</eco:unit>
+    <eco:possibleSource rdf:resource="https://example.org/ecopost#no3_src" />
+    <eco:suggests rdf:resource="https://example.org/ecopost#no3_act" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#no3_src">
+    <rdf:type rdf:resource="https://example.org/ecopost#Source" />
+    <rdfs:label>Поверхностный сток</rdfs:label>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#no3_act">
+    <rdf:type rdf:resource="https://example.org/ecopost#Measure" />
+    <rdfs:label>Проверить защиту водозабора и эффективность удаления нитратов</rdfs:label>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#w1_no3">
+    <rdf:type rdf:resource="https://example.org/ecopost#water" />
+    <rdfs:label>54 мг/дм³</rdfs:label>
+    <eco:takenAt rdf:resource="https://example.org/ecopost#w1" />
+    <eco:contains rdf:resource="https://example.org/ecopost#no3" />
+    <eco:value>54</eco:value>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#cl">
+    <rdf:type rdf:resource="https://example.org/ecopost#Pollutant" />
+    <rdfs:label>Хлориды</rdfs:label>
+    <eco:limit>350</eco:limit>
+    <eco:kind>ПДК</eco:kind>
+    <eco:unit>мг/дм³</eco:unit>
+    <eco:possibleSource rdf:resource="https://example.org/ecopost#cl_src" />
+    <eco:suggests rdf:resource="https://example.org/ecopost#cl_act" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#cl_src">
+    <rdf:type rdf:resource="https://example.org/ecopost#Source" />
+    <rdfs:label>Солевой сток</rdfs:label>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#cl_act">
+    <rdf:type rdf:resource="https://example.org/ecopost#Measure" />
+    <rdfs:label>Проверить приток минерализованной воды и режим обессоливания</rdfs:label>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#w1_cl">
+    <rdf:type rdf:resource="https://example.org/ecopost#water" />
+    <rdfs:label>112 мг/дм³</rdfs:label>
+    <eco:takenAt rdf:resource="https://example.org/ecopost#w1" />
+    <eco:contains rdf:resource="https://example.org/ecopost#cl" />
+    <eco:value>112</eco:value>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#w2">
+    <rdf:type rdf:resource="https://example.org/ecopost#Station" />
+    <rdfs:label>Резервуар № 2</rdfs:label>
+    <eco:x>5</eco:x>
+    <eco:y>1</eco:y>
+    <eco:zone>Жилая</eco:zone>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#w2_no3">
+    <rdf:type rdf:resource="https://example.org/ecopost#water" />
+    <rdfs:label>18 мг/дм³</rdfs:label>
+    <eco:takenAt rdf:resource="https://example.org/ecopost#w2" />
+    <eco:contains rdf:resource="https://example.org/ecopost#no3" />
+    <eco:value>18</eco:value>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#w2_cl">
+    <rdf:type rdf:resource="https://example.org/ecopost#water" />
+    <rdfs:label>140 мг/дм³</rdfs:label>
+    <eco:takenAt rdf:resource="https://example.org/ecopost#w2" />
+    <eco:contains rdf:resource="https://example.org/ecopost#cl" />
+    <eco:value>140</eco:value>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#w3">
+    <rdf:type rdf:resource="https://example.org/ecopost#Station" />
+    <rdfs:label>Водозабор № 3</rdfs:label>
+    <eco:x>3</eco:x>
+    <eco:y>5</eco:y>
+    <eco:zone>Санитарная</eco:zone>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#w3_no3">
+    <rdf:type rdf:resource="https://example.org/ecopost#water" />
+    <rdfs:label>39 мг/дм³</rdfs:label>
+    <eco:takenAt rdf:resource="https://example.org/ecopost#w3" />
+    <eco:contains rdf:resource="https://example.org/ecopost#no3" />
+    <eco:value>39</eco:value>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#w3_cl">
+    <rdf:type rdf:resource="https://example.org/ecopost#water" />
+    <rdfs:label>270 мг/дм³</rdfs:label>
+    <eco:takenAt rdf:resource="https://example.org/ecopost#w3" />
+    <eco:contains rdf:resource="https://example.org/ecopost#cl" />
+    <eco:value>270</eco:value>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#s1">
+    <rdf:type rdf:resource="https://example.org/ecopost#Station" />
+    <rdfs:label>Участок у депо</rdfs:label>
+    <eco:x>2</eco:x>
+    <eco:y>1</eco:y>
+    <eco:zone>Транспортная</eco:zone>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#pb">
+    <rdf:type rdf:resource="https://example.org/ecopost#Pollutant" />
+    <rdfs:label>Свинец</rdfs:label>
+    <eco:limit>32</eco:limit>
+    <eco:kind>ОДК</eco:kind>
+    <eco:unit>мг/кг</eco:unit>
+    <eco:possibleSource rdf:resource="https://example.org/ecopost#pb_src" />
+    <eco:suggests rdf:resource="https://example.org/ecopost#pb_act" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#pb_src">
+    <rdf:type rdf:resource="https://example.org/ecopost#Source" />
+    <rdfs:label>Дорожная пыль</rdfs:label>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#pb_act">
+    <rdf:type rdf:resource="https://example.org/ecopost#Measure" />
+    <rdfs:label>Оконтурить участок и оценить необходимость рекультивации</rdfs:label>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#s1_pb">
+    <rdf:type rdf:resource="https://example.org/ecopost#soil" />
+    <rdfs:label>32 мг/кг</rdfs:label>
+    <eco:takenAt rdf:resource="https://example.org/ecopost#s1" />
+    <eco:contains rdf:resource="https://example.org/ecopost#pb" />
+    <eco:value>32</eco:value>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#hg">
+    <rdf:type rdf:resource="https://example.org/ecopost#Pollutant" />
+    <rdfs:label>Ртуть</rdfs:label>
+    <eco:limit>2.1</eco:limit>
+    <eco:kind>ПДК</eco:kind>
+    <eco:unit>мг/кг</eco:unit>
+    <eco:possibleSource rdf:resource="https://example.org/ecopost#hg_src" />
+    <eco:suggests rdf:resource="https://example.org/ecopost#hg_act" />
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#hg_src">
+    <rdf:type rdf:resource="https://example.org/ecopost#Source" />
+    <rdfs:label>Промышленные отходы</rdfs:label>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#hg_act">
+    <rdf:type rdf:resource="https://example.org/ecopost#Measure" />
+    <rdfs:label>Организовать лабораторное обследование участка специалистами</rdfs:label>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#s1_hg">
+    <rdf:type rdf:resource="https://example.org/ecopost#soil" />
+    <rdfs:label>0.63 мг/кг</rdfs:label>
+    <eco:takenAt rdf:resource="https://example.org/ecopost#s1" />
+    <eco:contains rdf:resource="https://example.org/ecopost#hg" />
+    <eco:value>0.63</eco:value>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#s2">
+    <rdf:type rdf:resource="https://example.org/ecopost#Station" />
+    <rdfs:label>Лесопарк</rdfs:label>
+    <eco:x>4</eco:x>
+    <eco:y>5</eco:y>
+    <eco:zone>Рекреационная</eco:zone>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#s2_pb">
+    <rdf:type rdf:resource="https://example.org/ecopost#soil" />
+    <rdfs:label>9 мг/кг</rdfs:label>
+    <eco:takenAt rdf:resource="https://example.org/ecopost#s2" />
+    <eco:contains rdf:resource="https://example.org/ecopost#pb" />
+    <eco:value>9</eco:value>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#s2_hg">
+    <rdf:type rdf:resource="https://example.org/ecopost#soil" />
+    <rdfs:label>0.21 мг/кг</rdfs:label>
+    <eco:takenAt rdf:resource="https://example.org/ecopost#s2" />
+    <eco:contains rdf:resource="https://example.org/ecopost#hg" />
+    <eco:value>0.21</eco:value>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#s3">
+    <rdf:type rdf:resource="https://example.org/ecopost#Station" />
+    <rdfs:label>Восточный склон</rdfs:label>
+    <eco:x>6</eco:x>
+    <eco:y>2</eco:y>
+    <eco:zone>Промышленная</eco:zone>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#s3_pb">
+    <rdf:type rdf:resource="https://example.org/ecopost#soil" />
+    <rdfs:label>68 мг/кг</rdfs:label>
+    <eco:takenAt rdf:resource="https://example.org/ecopost#s3" />
+    <eco:contains rdf:resource="https://example.org/ecopost#pb" />
+    <eco:value>68</eco:value>
+  </owl:NamedIndividual>
+  <owl:NamedIndividual rdf:about="https://example.org/ecopost#s3_hg">
+    <rdf:type rdf:resource="https://example.org/ecopost#soil" />
+    <rdfs:label>2.52 мг/кг</rdfs:label>
+    <eco:takenAt rdf:resource="https://example.org/ecopost#s3" />
+    <eco:contains rdf:resource="https://example.org/ecopost#hg" />
+    <eco:value>2.52</eco:value>
+  </owl:NamedIndividual>
+</rdf:RDF>

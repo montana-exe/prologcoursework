@@ -1,0 +1,84 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Экопост • Мониторинг</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4f4;color:#142f38;font:15px "Segoe UI",sans-serif}
+header{background:#10343c;color:white}header div,main{max-width:1220px;margin:auto;padding:17px 26px}
+header div,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header span{font-size:23px;font-weight:650}header small{color:#c1dfdd;letter-spacing:1px}
+i{display:inline-block;background:#63d8b8;border-radius:20px 2px;width:24px;height:20px;margin-right:10px}
+h1{font-size:26px;margin:0}nav{margin:4px 0 17px}small,label,.sub{color:#516c74;font-size:14px}
+section{display:grid;grid-template-columns:310px 1fr;gap:18px}article,form{background:white;border:1px solid #dce5e5;border-radius:15px;padding:20px}
+h2{font-size:18px;margin:0 0 13px}label{display:block;margin-bottom:12px}
+input,select,button{width:100%;margin-top:5px;border:1px solid #c9d6d7;background:#f9fbfb;padding:8px;border-radius:7px;font:inherit;color:#12333c}
+button{background:#006d61;color:white;font-weight:600;cursor:pointer;padding:11px}button:hover{background:#07564d}
+.line>*{flex:1;min-width:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.stats article{padding:15px 18px}.stats b{font-size:26px;display:block;margin:4px 0}
+#level{padding:14px 20px;border-radius:12px;font-size:18px;font-weight:600}
+.excess,.urgent{background:#fbe2dc;color:#9c331f}.watch{background:#fff0cd;color:#805009}.normal{background:#d5f3e8;color:#005947}
+.columns{display:grid;grid-template-columns:1fr 1.15fr;gap:14px}
+ul{padding-left:19px;margin:9px 0 15px}li{margin:6px 0}li::marker{color:#008776}
+hr{border:0;border-top:1px solid #dce5e5;margin:13px 0}
+#trace{margin-top:14px;line-height:1.55}strong{color:#006d61}svg{display:block;width:100%;margin-bottom:10px}footer{margin:13px 0;color:#516c74;font-size:13px}
+@media(max-width:900px){section,.columns{grid-template-columns:1fr}nav,header div{flex-wrap:wrap}.stats{grid-template-columns:1fr}}
+</style>
+<header><div><span><i></i>Экопост</span><small>СЕТЬ НАБЛЮДЕНИЙ &nbsp; / &nbsp; 09 ПОСТОВ</small>Учебный режим</div></header>
+<main><nav><h1>Оценка пробы</h1><span id="place"></span></nav>
+<section><form id="form"><h2>Параметры наблюдения</h2>
+<label>Пост<select id="station"></select></label><label>Основной компонент<select id="channel"></select></label>
+<div class="line"><label>Предыдущее<input id="prev"></label><label>Текущее<input id="value"></label></div>
+<label><span id="aux"></span><input id="second"></label><hr>
+<h2>Расчётная точка</h2><div class="line"><label>X, км<input id="x" value="3" max="7"></label><label>Y, км<input id="y" value="3" max="7"></label></div>
+<div class="line" id="wind"><label>Ветер, м/с<input id="speed" value="1" max="20"></label><label>Куда, ° от сев.<input id="angle" value="90" max="360"></label></div>
+<button>Рассчитать оценку</button><div id="error" role="alert"></div></form>
+<div id="result"></div></section>
+<footer>Синтетические данные. Сумма долей служит для отбора проб на проверку. Выводы требуют подтверждения специалистом.</footer></main>
+<script>
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('ru',{maximumFractionDigits:4})
+let posts,version=0
+const levels={normal:'Плановый контроль',watch:'Нужна проверка',excess:'Превышение',urgent:'Срочная проверка'}
+const why={r1:'значение выше ориентира',r2:'доля ≥ 2',r3:'повторный контроль',r4:'доля ≥ 0,8',r5:'прогноз выше порога',r6:'сумма ≥ 1,5',r7:'повторный контроль',r8:'нет сигналов',r9:'рост',r10:'два превышения',r11:'ветер',r12:'лаборатория',r13:'сетка проб',r14:'приоритет пары'}
+document.querySelectorAll('input').forEach(e=>{e.type='number';e.step='any';e.min=0;e.max=e.max||100000;e.required=true})
+function post(){return posts[$('station').selectedIndex]}
+function choose(){
+ $('channel').innerHTML=post().subs.map(s=>'<option>'+s.name+'</option>').join('')
+ resetSample()
+}
+function resetSample(){
+ let p=post(),i=$('channel').selectedIndex
+ $('value').value=p.values[i];$('prev').value=+(p.values[i]*.8).toFixed(4)
+ $('second').value=p.values[1-i];$('aux').textContent=p.subs[1-i].name+', '+p.unit
+ $('wind').style.display=p.medium=='air'?'flex':'none'
+ $('wind').querySelectorAll('input').forEach(e=>e.disabled=p.medium!='air')
+ run()
+}
+function map(r,d){
+ let s='<svg viewBox="0 0 308 187"><rect width="308" height="187" rx="9" fill="#eef6f5"/>'
+ const X=x=>24+x*37,Y=y=>164-y*21
+ for(let i=0;i<8;i++)s+='<path stroke="#d3e6e3" d="M24 '+Y(i)+'h259 M'+X(i)+' 17v147"/>'
+ for(let [x,y,v] of r.points)s+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="6" fill="#007c70"/><text font-weight="600" fill="#12414a" x="'+(X(x)+9)+'" y="'+(Y(y)-4)+'">'+fmt(v)+'</text>'
+ return s+'<path stroke="#ba4e26" stroke-width="3" d="M'+(X(d.x)-6)+' '+Y(d.y)+'h12 M'+X(d.x)+' '+(Y(d.y)-6)+'v12"/></svg>'
+}
+async function run(){
+ const v=++version,p=post(),i=$('channel').selectedIndex,a=p.subs[i],b=p.subs[1-i],d={id:p.id,index:i}
+ for(let k of ['prev','value','second','x','y','speed','angle'])d[k]=$(k).disabled?0:$(k).valueAsNumber
+ $('error').textContent=''
+ try{
+ const r=await (await fetch('/analyze',{method:'POST',body:JSON.stringify(d)})).json()
+ if(v!==version)return
+ if(r.error)throw Error(r.error)
+ $('place').textContent=p.title+'  /  '+p.zone+' зона  /  ('+p.x+'; '+p.y+') км'
+ const stat=(l,n,t)=>'<article><small>'+l+'</small><b>'+fmt(n)+'</b>'+t+'</article>'
+ $('result').innerHTML='<div id="level" class="'+r.level+'">'+a.name+' · '+levels[r.level]+' &nbsp; / &nbsp; '+fmt(d.value)+' '+p.unit+'</div><div class="stats">'+
+ stat('Доля ориентира',r.k,a.kind+' = '+fmt(a.limit))+
+ stat('Сумма долей',r.sum,'Два компонента')+stat('Прогноз на шаг',r.forecast,p.unit+' · '+(d.value>d.prev?'рост':d.value<d.prev?'снижение':'без изменений'))+
+ '</div><div class="columns"><article><h2>Поле концентраций</h2>'+map(r,d)+'<strong>+ Точка расчёта · '+fmt(r.idw)+' '+p.unit+'</strong><br><small>Интерполяция по трём постам</small>'+
+ (r.end?'<hr>Перенос за 10 мин → ('+r.end.map(fmt).join('; ')+')<br>Оценка в точке · '+fmt(r.upstream)+' '+p.unit:'')+
+ '</article><article><h2>Рекомендации</h2><small>Возможный источник</small><br><strong>'+r.source+'</strong><ul>'+r.actions.map(t=>'<li>'+t+'</li>').join('')+'</ul><hr><b>'+b.name+' · '+fmt(r.other.k)+' доли</b><br>'+levels[r.other.level]+(r.other.k>1?'<br>'+r.other.actions.join('. '):'')+'</article></div>'+
+ '<article id="trace"><strong>Почему получен этот статус?</strong> '+r.proof.map(k=>k.toUpperCase()+' — '+why[k]).join(' → ')+'<br><small>Все сработавшие правила основного канала &nbsp; '+r.rules.join(' · ').toUpperCase()+'</small></article>'
+ }catch(e){$('error').textContent=e.message}
+}
+$('form').oninput=()=>{version++;$('result').innerHTML='Изменены данные. Выполните расчёт.'}
+$('form').onsubmit=e=>{e.preventDefault();run()}
+$('station').onchange=choose;$('channel').onchange=resetSample
+fetch('/stations').then(r=>r.json()).then(data=>{posts=data;$('station').innerHTML=posts.map(p=>'<option>'+p.id.toUpperCase()+' · '+p.name+'</option>').join('');choose()})
+</script></html>

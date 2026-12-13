@@ -32,7 +32,7 @@ point(s3,soil,'Восточный склон','Промышленная',6,2,68,
 
 catalog(R) :-
     point(I,M,N,Z,X,Y,A,B), inherit(M,name,T), inherit(M,unit,U),
-    findall(_{id:C,name:L,limit:D,kind:K},sub(M,C,L,D,K,_,_),Subs),
+    findall(_{id:C,name:L,limit:D,kind:K,source:S,action:W},sub(M,C,L,D,K,S,W),Subs),
     R=_{id:I,medium:M,title:T,name:N,zone:Z,x:X,y:Y,unit:U,values:[A,B],subs:Subs}.
 
 % Продукции. Одно и то же описание для двух направлений вывода.
@@ -83,10 +83,10 @@ assess(D,R) :-
     sub(M,C2,_,L2,_,_,_), C2\=C,
     A=D.value, B=D.second, P=D.prev, Q=D.forecast,
     maplist(nonneg,[A,B,P,Q]),
-    K is A/L, K2 is B/L2, Sum is K+K2,
+    K is A/L, K2 is B/L2, Sum is K+K2, Exact is rationalize(A) rdiv rationalize(L) + rationalize(B) rdiv rationalize(L2),
     flag(A>L,above,within,F1), flag(K>=2,double,single,F2),
-    flag(K>=0.8,near,low,F3), flag(Q>L,predicted,quiet,F4),
-    flag(Sum>=1.5,combined,isolated,F5), flag(A>P,rising,not_rising,F6),
+    flag(rationalize(A)*5>=4*rationalize(L),near,low,F3), flag(Q>L,predicted,quiet,F4),
+    flag(Exact>=3 rdiv 2,combined,isolated,F5), flag(A>P,rising,not_rising,F6),
     flag(B>L2,other,alone,F7),
     Facts=[M,F1,F2,F3,F4,F5,F6,F7],
     forward(Facts,All), status(All,Level), once(prove(Facts,Level,[],Proof)),
@@ -101,3 +101,5 @@ main :-
     json_read_dict(current_input,D),
     (get_dict(batch,D,B) -> maplist(assess,B,Out) ; findall(R,catalog(R),Out)),
     json_write_dict(current_output,Out,[width(0)]).
+
+
